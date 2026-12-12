@@ -113,3 +113,41 @@ The feed could appear to scroll back up while reading: the interest ranking used
 This is an MVP, not an Instagram-scale production system. Before a broad public launch add moderation, account recovery, email verification, distributed anti-abuse controls, monitoring, backup/retention policies, and load testing. Messages are not end-to-end encrypted; uploaded feed media is public. See the deployment guide for provider costs, limitations, and a post-deployment checklist.
 
 Photography: Pexels and Unsplash. Core sample images are downloaded into `public/` so the initial feed does not rely on external image requests.
+
+## Clone and run (Node.js (Next.js))
+
+### Termux (Android)
+
+```bash
+pkg update && pkg upgrade -y
+pkg install git nodejs-lts -y
+git clone https://github.com/hamidmusavi988-coder/instagram-arena.git
+cd instagram-arena
+npm install
+npm run dev -- -H 0.0.0.0
+```
+
+Then open http://127.0.0.1:3000 in your phone browser. Stop the server with `Ctrl+C`.
+To update later: `cd instagram-arena && git pull`, then run the install and start commands again.
+
+### Terminal (PC / Linux / macOS / Windows)
+
+Install [Git](https://git-scm.com/) and [Node.js LTS](https://nodejs.org/) first, then:
+
+```bash
+git clone https://github.com/hamidmusavi988-coder/instagram-arena.git
+cd instagram-arena
+npm install
+npm run dev
+```
+
+Then open http://127.0.0.1:3000 in your browser. Stop the server with `Ctrl+C`.
+
+Production build:
+
+```bash
+npm run build
+npm start
+```
+
+Copy the example env file first and fill in your own values: `cp .env.example .env.local` (database, Blob, Pusher, Google login and VAPID keys — see `.env.example`). Without them, login/uploads/realtime features will not work.
